@@ -11,7 +11,7 @@ You need :
 ## Intallation
 
 1. Download the project files and open the project with your IDE.
-2. Config the .env file at the root of the project. Set the adresse of the database, the akismet key and the upload directory.
+2. Config the .env file at the root of the project. Set the adresse of the database, the akismet key and the upload directory. Put a long random APP_SECRET (e.g. `openssl rand -hex 32`) in a `.env.local` file, never in `.env`.
 3. Install the required libraries with the command : "composer install"
 4. Create database table with : "php bin/console doctrine:schema:update --dump-sql --force"
 5. Optionally, load the demo data by running the command : "php bin/console doctrine:fixtures:load"

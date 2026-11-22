@@ -78,10 +78,10 @@ class SecurityController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $formUsername = $form->get('username')->getData();
-            $userWithSameUsername = $this->getDoctrine()->getRepository(User::class)
+            $userWithSameUsername = $manager->getRepository(User::class)
                 ->findOneBy(['username' => $formUsername]);
             $formEmail = $form->get('email')->getData();
-            $userWithSameEmail = $this->getDoctrine()->getRepository(User::class)
+            $userWithSameEmail = $manager->getRepository(User::class)
                 ->findOneBy(['email' => $formEmail]);
             if (!$userWithSameEmail && !$userWithSameUsername) {
                 $token = bin2hex(random_bytes(20));
@@ -149,7 +149,7 @@ class SecurityController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $formEmail = $form->get('email')->getData();
-            $userWithThisEmail = $this->getDoctrine()->getRepository(User::class)
+            $userWithThisEmail = $manager->getRepository(User::class)
                 ->findOneBy(['email' => $formEmail]);
             if ($userWithThisEmail) {
                 $token = bin2hex(random_bytes(20));
@@ -172,9 +172,9 @@ class SecurityController extends AbstractController
                     ->html('<p><a href="' . $resetPasswordLink . '">Réinitialiser mon mot de passe</a></p>');
                 $mailer->send($email);
                 $lostPasswordConfirmation = true;
+            } else {
+                $error = "Aucun compte n'existe avec cette adresse e-mail.";
             }
-
-            $error = "Aucun compte n'existe avec cette adresse e-mail.";
         }
 
         return $this->render('security/lost_password.html.twig', [
@@ -200,7 +200,7 @@ class SecurityController extends AbstractController
                 return $this->redirectToRoute('home');
             }
 
-            $user = $this->getDoctrine()->getRepository(User::class)
+            $user = $manager->getRepository(User::class)
                 ->findOneBy(['email' => $jwt->email, 'token' => $jwt->token]);
         }
         if (!$user) {
@@ -239,7 +239,7 @@ class SecurityController extends AbstractController
                 return $this->redirectToRoute('home');
             }
 
-            $user = $this->getDoctrine()->getRepository(User::class)
+            $user = $manager->getRepository(User::class)
                 ->findOneBy(['email' => $jwt->email, 'token' => $jwt->token]);
 
             if (!$user) {
@@ -268,7 +268,7 @@ class SecurityController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $userWithSameUsername = $this->getDoctrine()->getRepository(User::class)
+            $userWithSameUsername = $manager->getRepository(User::class)
                 ->findOneBy(['username' => $form->get('username')->getData()]);
             if ($user == $userWithSameUsername or !$userWithSameUsername) {
                 $manager->persist($user);

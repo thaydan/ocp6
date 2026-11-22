@@ -1,7 +1,9 @@
 # see https://symfony.com/doc/current/reference/configuration/framework.html
 framework:
     secret: '%env(APP_SECRET)%'
-    #csrf_protection: true
+    csrf_protection:
+        # jetons classiques en session (comportement de Symfony 5.3) : les jetons "sans état" de Symfony 7 demandent du JavaScript
+        stateless_token_ids: []
     http_method_override: false
 
     # Enables session support. Note that the session will ONLY be started if you read or write from it.

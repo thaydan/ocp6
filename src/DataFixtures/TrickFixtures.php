@@ -24,7 +24,7 @@ class TrickFixtures extends Fixture
         $this->slugger = $slugger;
     }
 
-    public function load(ObjectManager $manager)
+    public function load(ObjectManager $manager): void
     {
         $faker = Faker\Factory::create('fr_FR');
         $tricks = [];

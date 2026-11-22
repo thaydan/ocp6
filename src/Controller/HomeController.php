@@ -2,21 +2,17 @@
 
 namespace App\Controller;
 
-use App\Entity\Trick;
+use App\Repository\TrickRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 class HomeController extends AbstractController
 {
-    /**
-     * @Route("/", name="home")
-     * @Route("/tricks/{pageNumber}", name="home_pagination")
-     */
-    public function index($pageNumber = 1): Response
+    #[Route("/", name: "home")]
+    #[Route("/tricks/{pageNumber}", name: "home_pagination")]
+    public function index(TrickRepository $repo, $pageNumber = 1): Response
     {
-        $repo = $this->getDoctrine()->getRepository(Trick::class);
-
         /* tricks pagination */
         $paginationTricks = [];
         $paginationTricks['pageNumber'] = $pageNumber;

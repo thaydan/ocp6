@@ -7,44 +7,29 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
 
-/**
- * @ORM\Entity(repositoryClass=TrickVideoRepository::class)
- * @UniqueEntity(fields={"platformDomain", "platformVideoId"})
- */
+#[ORM\Entity(repositoryClass: TrickVideoRepository::class)]
+#[UniqueEntity(fields: ["platformDomain", "platformVideoId"])]
 class TrickVideo
 {
-    /**
-     * @ORM\Id
-     * @ORM\GeneratedValue
-     * @ORM\Column(type="integer")
-     */
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column(type: "integer")]
     private $id;
 
-    /**
-     * @ORM\Column(type="string", length=255)
-     * @Assert\Length(
-     *      min = 2,
-     *      minMessage = "Le titre doit fait plus de {{ limit }} caractères."
-     * )
-     */
+    #[ORM\Column(type: "string", length: 255)]
+    #[Assert\Length( min: 2, minMessage: "Le titre doit fait plus de {{ limit }} caractères." )]
     private $title;
 
-    /**
-     * @ORM\Column(type="string", length=255)
-     * @Assert\NotBlank
-     */
+    #[ORM\Column(type: "string", length: 255)]
+    #[Assert\NotBlank]
     private $platformDomain;
 
-    /**
-     * @ORM\Column(type="string", length=255)
-     * @Assert\NotBlank
-     */
+    #[ORM\Column(type: "string", length: 255)]
+    #[Assert\NotBlank]
     private $platformVideoId;
 
-    /**
-     * @ORM\ManyToOne(targetEntity=Trick::class, inversedBy="videos")
-     * @ORM\JoinColumn(nullable=false, onDelete="CASCADE")
-     */
+    #[ORM\ManyToOne(targetEntity: Trick::class, inversedBy: "videos")]
+    #[ORM\JoinColumn(nullable: false, onDelete: "CASCADE")]
     private $trick;
 
     private string $url;

@@ -10,81 +10,51 @@ use Doctrine\ORM\Mapping\OrderBy;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Validator\Constraints as Assert;
 
-/**
- * @ORM\Entity(repositoryClass=TrickRepository::class)
- * @UniqueEntity(fields={"title", "slug"})
- */
+#[ORM\Entity(repositoryClass: TrickRepository::class)]
+#[UniqueEntity(fields: ["title", "slug"])]
 class Trick
 {
-    /**
-     * @ORM\Id
-     * @ORM\GeneratedValue
-     * @ORM\Column(type="integer")
-     */
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column(type: "integer")]
     private $id;
 
-    /**
-     * @ORM\Column(type="string", length=255)
-     * @Assert\NotBlank
-     */
+    #[ORM\Column(type: "string", length: 255)]
+    #[Assert\NotBlank]
     private $title;
 
-    /**
-     * @ORM\Column(type="string", length=255)
-     * @Assert\NotBlank
-     */
+    #[ORM\Column(type: "string", length: 255)]
+    #[Assert\NotBlank]
     private $slug;
 
-    /**
-     * @ORM\Column(type="text")
-     * @Assert\NotBlank
-     */
+    #[ORM\Column(type: "text")]
+    #[Assert\NotBlank]
     private $description;
 
-    /**
-     * @ORM\Column(type="datetime_immutable")
-     */
+    #[ORM\Column(type: "datetime_immutable")]
     private $createdAt;
 
-    /**
-     * @ORM\Column(type="datetime_immutable")
-     */
+    #[ORM\Column(type: "datetime_immutable")]
     private $updatedAt;
 
-    /**
-     * @ORM\OneToMany(targetEntity=Comment::class, mappedBy="trick", cascade={"persist", "remove"})
-     * @OrderBy({"createdAt" = "DESC"})
-     */
+    #[ORM\OneToMany(targetEntity: Comment::class, mappedBy: "trick", cascade: ["persist", "remove"])]
+    #[OrderBy(["createdAt" => "DESC"])]
     private $comment;
 
-    /**
-     * @ORM\OneToOne(targetEntity=TrickImage::class, cascade={"persist"}, mappedBy="trick")
-     * @ORM\JoinColumn(nullable=true, onDelete="CASCADE")
-     */
+    #[ORM\OneToOne(targetEntity: TrickImage::class, cascade: ["persist"], mappedBy: "trick")]
     private $featuredImage;
 
-    /**
-     * @ORM\OneToMany(targetEntity=TrickImage::class,cascade={"persist", "remove"}, mappedBy="trick", orphanRemoval=true)
-     * @Assert\Count(
-     *      min = 1,
-     *      minMessage = "Vous devez ajouter au moins une image"
-     * )
-     */
+    #[ORM\OneToMany(targetEntity: TrickImage::class,cascade: ["persist", "remove"], mappedBy: "trick", orphanRemoval: true)]
+    #[Assert\Count( min: 1, minMessage: "Vous devez ajouter au moins une image" )]
     private $images;
 
-    /**
-     * @ORM\OneToMany(targetEntity=TrickVideo::class,cascade={"persist"}, mappedBy="trick", orphanRemoval=true)
-     */
+    #[ORM\OneToMany(targetEntity: TrickVideo::class,cascade: ["persist"], mappedBy: "trick", orphanRemoval: true)]
     private $videos;
 
-    /**
-     * @ORM\ManyToOne(targetEntity=Group::class, inversedBy="tricks")
-     */
+    #[ORM\ManyToOne(targetEntity: Group::class, inversedBy: "tricks")]
     private $group;
 
-    /**
-     * @ORM\ManyToOne(targetEntity=User::class, inversedBy="tricks")
-     */
+    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: "tricks")]
     private $user;
 
 

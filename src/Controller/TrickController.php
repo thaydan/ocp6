@@ -10,22 +10,21 @@ use App\Repository\CommentRepository;
 use App\Service\SpamChecker;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\EntityManagerInterface;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 class TrickController extends AbstractController
 {
-    /**
-     * @Route("/trick/new", name="trick_new")
-     * @Route("/trick/{slug}/edit", name="trick_edit")
-     * @IsGranted("ROLE_USER")
-     */
-    public function edit(Request $request, EntityManagerInterface $manager, Trick $trick = null): Response
+    #[Route("/trick/new", name: "trick_new")]
+    #[Route("/trick/{slug}/edit", name: "trick_edit")]
+    #[IsGranted("ROLE_USER")]
+    public function edit(Request $request, EntityManagerInterface $manager, #[MapEntity(mapping: ['slug' => 'slug'])] Trick $trick = null): Response
     {
         $routeName = $request->attributes->get('_route');
         if ($routeName == 'trick_edit') {
@@ -103,13 +102,11 @@ class TrickController extends AbstractController
     }
 
 
-    /**
-     * @Route("/trick/{slug}", name="trick", defaults={"tab": "gallery", "pageNumber": 1})
-     * @Route("/trick/{slug}/{tab}", name="trick_tab")
-     * @Route("/trick/{slug}/{tab}/{pageNumber}", name="trick_tab_pagenumber")
-     */
+    #[Route("/trick/{slug}", name: "trick", defaults: ["tab" => "gallery", "pageNumber" => 1])]
+    #[Route("/trick/{slug}/{tab}", name: "trick_tab")]
+    #[Route("/trick/{slug}/{tab}/{pageNumber}", name: "trick_tab_pagenumber")]
     public function trick(
-        Request     $request, Trick $trick, EntityManagerInterface $manager,
+        Request     $request, #[MapEntity(mapping: ['slug' => 'slug'])] Trick $trick, EntityManagerInterface $manager,
         SpamChecker $spamChecker, $tab = null, $pageNumber = 1, CommentRepository $commentRepository): Response
     {
         $tabs = [
@@ -128,7 +125,7 @@ class TrickController extends AbstractController
         $newComment = new Comment();
         $formComment = $this->createForm(CommentAddFormType::class, $newComment);
         $formComment->handleRequest($request);
-        if ($this->get('security.authorization_checker')->isGranted('ROLE_USER')) {
+        if ($this->isGranted('ROLE_USER')) {
             if ($formComment->isSubmitted() && $formComment->isValid()) {
                 $newComment->setTrick($trick)
                     ->setCreatedAt(new \DateTimeImmutable())
@@ -189,19 +186,16 @@ class TrickController extends AbstractController
     }
 
 
-    /**
-     * @Route("/delete-trick/{slug}", name="trick_delete", methods={"POST"})
-     * @IsGranted("ROLE_USER")
-     */
-    public function delete(Request $request, Trick $trick): Response
+    #[Route("/delete-trick/{slug}", name: "trick_delete", methods: ["POST"])]
+    #[IsGranted("ROLE_USER")]
+    public function delete(Request $request, #[MapEntity(mapping: ['slug' => 'slug'])] Trick $trick, EntityManagerInterface $manager): Response
     {
         if ($trick->getUser() !== $this->getUser() and !$this->isGranted('ROLE_ADMIN')) {
             throw $this->createAccessDeniedException();
         }
-        if ($this->isCsrfTokenValid('delete' . $trick->getSlug(), $request->request->get('_token'))) {
-            $entityManager = $this->getDoctrine()->getManager();
-            $entityManager->remove($trick);
-            $entityManager->flush();
+        if ($this->isCsrfTokenValid('delete' . $trick->getSlug(), (string) $request->request->get('_token'))) {
+            $manager->remove($trick);
+            $manager->flush();
         }
 
         $this->addFlash('success', "Le trick a été supprimé avec succès");

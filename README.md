@@ -5,7 +5,7 @@
 ## Requirements
 
 You need :
-- an operating system with PHP 7.4 or more, Composer and Symfony
+- an operating system with PHP 8.2 or more, Composer and Symfony
 - a database to save app data
 
 ## Intallation

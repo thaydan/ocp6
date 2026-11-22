@@ -13,7 +13,7 @@ use Exception;
 use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
 use LogicException;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -23,7 +23,7 @@ use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Address;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 class SecurityController extends AbstractController
@@ -35,12 +35,10 @@ class SecurityController extends AbstractController
         $this->userPasswordHasher = $userPasswordHasher;
     }
 
-    /**
-     * @Route("/login", name="app_login")
-     */
+    #[Route("/login", name: "app_login")]
     public function login(AuthenticationUtils $authenticationUtils, Referer $referer): Response
     {
-        if ($this->get('security.authorization_checker')->isGranted('ROLE_USER')) {
+        if ($this->isGranted('ROLE_USER')) {
             return $referer->goTo();
         }
         $referer->set();
@@ -53,9 +51,7 @@ class SecurityController extends AbstractController
         return $this->render('security/login.html.twig', ['last_username' => $lastUsername, 'error' => $error]);
     }
 
-    /**
-     * @Route("/logout", name="app_logout")
-     */
+    #[Route("/logout", name: "app_logout")]
     public function logout()
     {
         throw new LogicException('This method can be blank - it will be intercepted by the logout key on your firewall.');
@@ -63,15 +59,15 @@ class SecurityController extends AbstractController
 
 
     /**
-     * @Route("/sign-up", name="app_sign_up")
      * @throws TransportExceptionInterface
      */
+    #[Route("/sign-up", name: "app_sign_up")]
     public function signUp(Request $request, EntityManagerInterface $manager, MailerInterface $mailer): Response
     {
         // Enable this line to disable sign up
         return $this->render('security/sign_up_disabled.html.twig');
 
-        if ($this->get('security.authorization_checker')->isGranted('ROLE_USER')) {
+        if ($this->isGranted('ROLE_USER')) {
             return $this->redirectToRoute('home');
         }
 
@@ -136,12 +132,12 @@ class SecurityController extends AbstractController
 
 
     /**
-     * @Route("/lost-password", name="app_lost_password")
      * @throws TransportExceptionInterface
      */
+    #[Route("/lost-password", name: "app_lost_password")]
     public function lostPassword(Request $request, MailerInterface $mailer, EntityManagerInterface $manager): Response
     {
-        if ($this->get('security.authorization_checker')->isGranted('ROLE_USER')) {
+        if ($this->isGranted('ROLE_USER')) {
             return $this->redirectToRoute('home');
         }
 
@@ -189,14 +185,12 @@ class SecurityController extends AbstractController
     }
 
 
-    /**
-     * @Route("/reset-password", name="app_reset_password")
-     * @Route("/reset-password/{token}", name="app_reset_password_token")
-     */
+    #[Route("/reset-password", name: "app_reset_password")]
+    #[Route("/reset-password/{token}", name: "app_reset_password_token")]
     public function resetPassword(?string $token, Request $request, EntityManagerInterface $manager): Response
     {
         $user = null;
-        if ($this->get('security.authorization_checker')->isGranted('ROLE_USER')) {
+        if ($this->isGranted('ROLE_USER')) {
             $user = $this->getUser();
         }
         if ($token) {
@@ -235,9 +229,7 @@ class SecurityController extends AbstractController
     }
 
 
-    /**
-     * @Route("/confirm-account/{token}", name="app_confirm_account")
-     */
+    #[Route("/confirm-account/{token}", name: "app_confirm_account")]
     public function confirmAccount(?string $token, EntityManagerInterface $manager): Response
     {
         if ($token) {
@@ -264,10 +256,8 @@ class SecurityController extends AbstractController
     }
 
 
-    /**
-     * @Route("/account", name="app_account")
-     * @IsGranted("ROLE_USER")
-     */
+    #[Route("/account", name: "app_account")]
+    #[IsGranted("ROLE_USER")]
     public function account(Request $request, EntityManagerInterface $manager): Response
     {
         $error = '';

@@ -7,15 +7,13 @@ use App\Service\Referer;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
-use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class CommentController extends AbstractController
 {
-    /**
-     * @isGranted("ROLE_USER")
-     * @Route("/comment/{id}", name="comment_delete", methods={"POST"})
-     */
+    #[IsGranted("ROLE_USER")]
+    #[Route("/comment/{id}", name: "comment_delete", methods: ["POST"])]
     public function delete(Request $request, Comment $comment, Referer $referer): Response
     {
         if($comment->getUser() != $this->getUser()) {

@@ -32,7 +32,7 @@ class HomeController extends AbstractController
         }
         /* end tricks pagination */
 
-        $tricks = $repo->findBy([], null, 10, ($paginationTricks['pageNumber'] - 1) * 10);
+        $tricks = $repo->findBy([], ['id' => 'ASC'], 10, ($paginationTricks['pageNumber'] - 1) * 10);
 
         return $this->render('home/index.html.twig', [
             'isHeaderTransparent' => true,

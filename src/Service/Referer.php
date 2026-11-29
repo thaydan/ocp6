@@ -24,12 +24,22 @@ class Referer
 
     public function set()
     {
-        $referer = $this->request->headers->get('referer');
+        $referer = (string) $this->request->headers->get('referer');
         $baseURL = $this->request->getSchemeAndHttpHost();
-        $refererPath = str_replace($baseURL, '', $referer);
+
+        // Seule une page de ce site est retenue : jamais de redirection vers un site extérieur
+        if ($referer === '' || !str_starts_with($referer, $baseURL . '/')) {
+            return null;
+        }
+
+        $refererPath = substr($referer, strlen($baseURL));
         $loginPath = $this->router->generate('app_login');
 
-        if($referer != null && $refererPath != $loginPath) return $this->requestSession->set('referer', $referer);
+        if ($refererPath != $loginPath) {
+            return $this->requestSession->set('referer', $referer);
+        }
+
+        return null;
     }
 
     public function get()

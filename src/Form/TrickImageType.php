@@ -30,7 +30,7 @@ class TrickImageType extends AbstractType
                 'label' => false,
                 'constraints' => [
                     new Image([
-                        'maxSize' => '1024k',
+                        'maxSize' => '10240k',
                         'maxSizeMessage' => "L'image que vous avez chargée fait plus de 10 Mo. Veuillez en charger une autre",
                         'mimeTypesMessage' => "L'image que vous avez chargée n'est pas valide.",
                     ])

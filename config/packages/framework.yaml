@@ -6,6 +6,11 @@ framework:
         stateless_token_ids: []
     http_method_override: false
 
+    # Le site est derrière Traefik puis Cloudflare : on fait confiance aux proxys du réseau privé
+    # pour l'adresse du visiteur, le protocole (https), l'hôte et le port.
+    trusted_proxies: 'private_ranges'
+    trusted_headers: ['x-forwarded-for', 'x-forwarded-proto', 'x-forwarded-host', 'x-forwarded-port']
+
     # Enables session support. Note that the session will ONLY be started if you read or write from it.
     # Remove or comment this section to explicitly disable session support.
     session:

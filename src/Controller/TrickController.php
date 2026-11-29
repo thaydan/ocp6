@@ -24,7 +24,7 @@ class TrickController extends AbstractController
     #[Route("/trick/new", name: "trick_new")]
     #[Route("/trick/{slug}/edit", name: "trick_edit")]
     #[IsGranted("ROLE_USER")]
-    public function edit(Request $request, EntityManagerInterface $manager, #[MapEntity(mapping: ['slug' => 'slug'])] Trick $trick = null): Response
+    public function edit(Request $request, EntityManagerInterface $manager, #[MapEntity(mapping: ['slug' => 'slug'])] ?Trick $trick = null): Response
     {
         $routeName = $request->attributes->get('_route');
         if ($routeName == 'trick_edit') {
@@ -107,7 +107,7 @@ class TrickController extends AbstractController
     #[Route("/trick/{slug}/{tab}/{pageNumber}", name: "trick_tab_pagenumber")]
     public function trick(
         Request     $request, #[MapEntity(mapping: ['slug' => 'slug'])] Trick $trick, EntityManagerInterface $manager,
-        SpamChecker $spamChecker, $tab = null, $pageNumber = 1, CommentRepository $commentRepository): Response
+        SpamChecker $spamChecker, CommentRepository $commentRepository, $tab = null, $pageNumber = 1): Response
     {
         $tabs = [
             'gallery' => ['active' => false],
@@ -172,7 +172,7 @@ class TrickController extends AbstractController
             ]);
         }
         /* end comment pagination */
-        $comments = $commentRepository->findBy(['trick' => $trick], ['createdAt' => 'DESC'], 10, ($paginationComments['pageNumber'] - 1) * 10);
+        $comments = $commentRepository->findBy(['trick' => $trick], ['createdAt' => 'DESC', 'id' => 'DESC'], 10, ($paginationComments['pageNumber'] - 1) * 10);
 
         return $this->render('trick/trick.html.twig', [
             'formComment' => $formComment->createView(),

@@ -41,7 +41,8 @@ class Trick
     #[OrderBy(["createdAt" => "DESC"])]
     private $comment;
 
-    #[ORM\OneToOne(targetEntity: TrickImage::class, cascade: ["persist"], mappedBy: "trick")]
+    #[ORM\OneToOne(targetEntity: TrickImage::class, cascade: ["persist"])]
+    #[ORM\JoinColumn(name: "featured_image_id", nullable: true, onDelete: "SET NULL")]
     private $featuredImage;
 
     #[ORM\OneToMany(targetEntity: TrickImage::class,cascade: ["persist", "remove"], mappedBy: "trick", orphanRemoval: true)]

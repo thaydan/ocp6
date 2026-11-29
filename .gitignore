@@ -17,3 +17,7 @@
 /phpunit.xml
 .phpunit.result.cache
 ###< phpunit/phpunit ###
+
+/.idea/
+/.phpunit.cache/
+/config/reference.php

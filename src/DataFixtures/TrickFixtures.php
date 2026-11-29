@@ -37,23 +37,23 @@ class TrickFixtures extends Fixture
                 'description' => 'Saisie de la carre frontside de la planche entre les deux pieds avec la main avant'
             ],
             [
-                'name' => "Rotation 360°", 'img' => 4,
+                'name' => "Rotation 360°", 'img' => 1,
                 'description' => 'Rotation horizontale de 360°'
             ],
             [
-                'name' => 'Front Flip', 'img' => 4,
+                'name' => 'Front Flip', 'img' => 1,
                 'description' => 'Rotation verticale en avant'
             ],
             [
-                'name' => 'Corkscrew', 'img' => 2,
+                'name' => 'Corkscrew', 'img' => 1,
                 'description' => 'Rotations désaxées Corkscrew'
             ],
             [
-                'name' => 'Nose Slide', 'img' => 2,
+                'name' => 'Nose Slide', 'img' => 1,
                 'description' => "Glisse sur une barre de slide avec l'avant de la planche"
             ],
             [
-                'name' => 'One Foot', 'img' => 2,
+                'name' => 'One Foot', 'img' => 1,
                 'description' => 'Figure avec un pied décroché de la fixation'
             ],
             [

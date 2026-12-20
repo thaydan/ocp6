@@ -5,7 +5,7 @@
 #
 # Rien de secret ici : APP_SECRET, DATABASE_URL, MAILER_DSN, MAILER_SENDER_EMAIL,
 # MAILER_SENDER_NAME et AKISMET_KEY sont fournis à l'exécution par les variables d'environnement.
-FROM php:8.4-fpm-bookworm
+FROM php:8.4.29-fpm-bookworm
 
 ARG WITH_DEV=0
 
